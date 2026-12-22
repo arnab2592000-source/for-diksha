@@ -187,6 +187,10 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
 #fin .act{margin-top:1.5rem}
 #paper p{margin:0}#pops+.act{margin-top:.6rem}
 @media(max-height:740px){.x .in{gap:.6rem;padding-top:1rem;padding-bottom:.8rem}.x h2{font-size:clamp(1.9rem,8vw,2.7rem);max-width:86%;margin:0 auto}#s7 .in{gap:.35rem}#deck{width:min(74vw,39dvh)}#cap{font-size:1.15rem;min-height:2.8em}#bouquet{width:min(84vw,46dvh)}.x .btn,.plain{padding:.85rem 1.4rem .7rem}.x .act{min-height:48px}#paper{font-size:1.05rem;padding-top:1rem;line-height:1.75rem;background:#fffdf6}#fin img{width:34dvh}}
+#s7.done .in{justify-content:safe center;overflow:hidden auto;padding-top:4rem;padding-bottom:2rem}
+#s7.done #fin img{width:min(52vw,26dvh)}
+#msg{max-width:34rem;margin:0 auto;text-align:left}
+#s7 #msg p{max-width:none;margin:.9rem 0 0;font-size:1.2rem;line-height:1.55;text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -288,7 +292,10 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
   <p id="cap" aria-live="polite"></p>
   <div id="dots" aria-hidden="true"></div>
   <div class="act" id="nav"><button class="plain" id="prev">Back</button><button class="btn" id="next">Next photo</button></div>
-  <div id="fin" hidden><img src="red.jpg" alt="The two of us, close up"><h2 tabindex="-1" id="h8">Happy birthday, my Diksha</h2><p style="margin:.6rem auto 0">I love you. Today and all the days after it.</p><div class="act"><button class="btn" id="redo">See the photos again</button><button class="plain" id="top">Start from the envelope</button></div></div>
+  <div id="fin" hidden><img src="red.jpg" alt="The two of us, close up"><h2 tabindex="-1" id="h8">Happy 25th Birthday, Diksha! ❤️</h2><div id="msg">
+<p>I know I couldn't be there this time, and I'm truly sorry. But distance will never change one thing — I'm always with you, in your happy moments, tough days, and every prayer of mine. I know I'm a little pagal and terrible at expressing love, but you know that's just me. 🥹</p>
+<p>Just remember, you'll never be alone. I'm always just one flight away. Keep smiling, stay happy, and never stop being you.</p>
+<p>I'll miss you so much. Love you endlessly! ❤️</p></div><div class="act"><button class="btn" id="redo">See the photos again</button><button class="plain" id="top">Start from the envelope</button></div></div>
 </div></section>
 <dialog id="big"><img alt=""><button>Close</button></dialog>
 <canvas id="bits" aria-hidden="true"></canvas>
@@ -455,7 +462,7 @@ $("#dots").innerHTML=ONE_BY_ONE.map(()=>"<i></i>").join("");
 const cards=[...deck.children];
 function show(i){at=i;clearTimeout(auto);const end=i>=cards.length;$("#s7").classList.toggle("done",end);$("#fin").hidden=!end;$("#nav").hidden=$("#cap").hidden=end;
  cards.forEach((c,k)=>{const d=k-i;c.style.zIndex=100-k;c.style.opacity=d<0||d>2||(d&&(ONE_BY_ONE[i]||[])[3])?0:1;c.style.transform=d<0?"translateX(-120vw) rotate(-18deg)":`translateY(${d*9}px) scale(${1-d*.035}) rotate(${d?(k%2?3:-3):0}deg)`});
- if(end){burst(130);$("#h8").focus({preventScroll:true});return}
+ if(end){$("#s7 .in").scrollTop=0;burst(60);$("#h8").focus({preventScroll:true});return}
  $("#cap").textContent=ONE_BY_ONE[i][1];$("#prev").hidden=!i;$("#next").textContent=i==cards.length-1?"One last thing":"Next photo";
  [...$("#dots").children].forEach((d,k)=>d.classList.toggle("now",k==i));
  if(!calm&&i<cards.length-1)auto=setTimeout(()=>show(i+1),5500)}
