@@ -113,7 +113,7 @@ p{text-wrap:pretty}#s2 p,#s3 p,.pic figcaption{text-wrap:balance}
 .pic.sway{animation:sw 1.8s ease-out}
 @keyframes sw{20%{transform:rotate(2.4deg)}45%{transform:rotate(-1.7deg)}70%{transform:rotate(.8deg)}}
 #letter{background:var(--maroon);color:#fbeee6}
-#letter img{display:block;width:100%;height:78svh;object-fit:cover;object-position:46% 82%}
+#letter img{display:block;width:100%;height:78svh;object-fit:cover;object-position:100% 45%}
 #letter .t{padding:3.5rem 1.6rem 5rem;max-width:36rem;margin:auto}
 #letter p{margin-top:1.1rem;font-size:1.28rem}
 #letter h2{font-size:clamp(2.6rem,11vw,4rem)}
@@ -132,7 +132,7 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
   #hero h1{font-size:clamp(3rem,5vw,4.6rem)}
   .line{max-width:1080px;grid-template-columns:repeat(12,1fr);column-gap:2.4rem;align-items:start}
   .pic,.pic.wide{width:auto;grid-column:span 4;justify-self:stretch!important}
-  .pic.wide{grid-column:span 6}.pic.mid{grid-column:span 6}
+  .pic.wide{grid-column:span 6}.pic.solo{grid-column:4/span 6}.pic.mid{grid-column:span 6}
   .pic:nth-child(2){padding-top:190px}.pic:nth-child(2)::before{height:204px}
   .pic.wide{padding-top:140px}.pic.wide::before{height:154px}
   #letter{display:grid;grid-template-columns:1fr 1fr}
@@ -178,11 +178,12 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
 #s7 .in{gap:.9rem}
 #deck{position:relative;width:min(80vw,46dvh);aspect-ratio:3/4;touch-action:pan-y;cursor:grab;margin:.4rem 0 .6rem}
 .card{position:absolute;inset:0;background:#fff;padding:3.2%;box-shadow:0 8px 24px #2a040f66;transition:transform .5s cubic-bezier(.3,1.2,.5,1),opacity .35s;will-change:transform}
+.card.land{inset:auto 0;top:21.9%;aspect-ratio:4/3}
 .card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
 #cap{min-height:3.1em;font-size:1.3rem;line-height:1.4;display:grid;place-items:center}
 #dots{display:flex;gap:7px}#dots i{width:9px;height:9px;border-radius:50%;background:#ffffff4d}#dots i.now{background:var(--lamp)}
 #s7 h2{color:#fff}#s7.done #deck,#s7.done #dots,#s7.done #s7t{display:none}
-#fin img{width:min(82vw,40dvh);aspect-ratio:1;object-fit:cover;object-position:50% 88%;border-radius:50%;border:6px solid #fff;display:block;margin:0 auto 1.3rem}
+#fin img{width:min(82vw,40dvh);aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:6px solid #fff;display:block;margin:0 auto 1.3rem}
 #fin .act{margin-top:1.5rem}
 #paper p{margin:0}#pops+.act{margin-top:.6rem}
 @media(max-height:740px){.x .in{gap:.6rem;padding-top:1rem;padding-bottom:.8rem}.x h2{font-size:clamp(1.9rem,8vw,2.7rem);max-width:86%;margin:0 auto}#s7 .in{gap:.35rem}#deck{width:min(74vw,39dvh)}#cap{font-size:1.15rem;min-height:2.8em}#bouquet{width:min(84vw,46dvh)}.x .btn,.plain{padding:.85rem 1.4rem .7rem}.x .act{min-height:48px}#paper{font-size:1.05rem;padding-top:1rem;line-height:1.75rem;background:#fffdf6}#fin img{width:34dvh}}
@@ -259,7 +260,7 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
     <div class="line" id="line"></div>
   </section>
   <section id="letter">
-    <img src="river.jpg" alt="The two of us sitting back to back by a river" loading="lazy">
+    <img src="heart.jpg" alt="Me making a heart with my hands in front of an arch of red flowers" loading="lazy">
     <div class="t" id="lt"></div>
   </section>
 </main>
@@ -287,7 +288,7 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
   <p id="cap" aria-live="polite"></p>
   <div id="dots" aria-hidden="true"></div>
   <div class="act" id="nav"><button class="plain" id="prev">Back</button><button class="btn" id="next">Next photo</button></div>
-  <div id="fin" hidden><img src="tea-garden.jpg" alt="The two of us holding hands in the tea garden"><h2 tabindex="-1" id="h8">Happy birthday, my Diksha</h2><p style="margin:.6rem auto 0">I love you. Today and all the days after it.</p><div class="act"><button class="btn" id="redo">See the photos again</button><button class="plain" id="top">Start from the envelope</button></div></div>
+  <div id="fin" hidden><img src="red.jpg" alt="The two of us, close up"><h2 tabindex="-1" id="h8">Happy birthday, my Diksha</h2><p style="margin:.6rem auto 0">I love you. Today and all the days after it.</p><div class="act"><button class="btn" id="redo">See the photos again</button><button class="plain" id="top">Start from the envelope</button></div></div>
 </div></section>
 <dialog id="big"><img alt=""><button>Close</button></dialog>
 <canvas id="bits" aria-hidden="true"></canvas>
@@ -301,39 +302,37 @@ const LETTER = [
   "Happy birthday, my love."
 ];
 const PHOTOS = [
-  ["waterfall","Maroon, your turn.",1050,1400,""],
-  ["courtyard","Maroon, my turn.",1125,1500,""],
-  ["forest","The pose, forest edition.",1050,1400,""],
-  ["selfie","You hold the camera. I just try to look this lucky.",1400,1050,"wide"],
-  ["tea-garden","Cold hands, easy fix.",960,1280,"mid"],
-  ["swing","Best seat in the garden.",960,1280,"mid"],
-  ["saree","You in this saree. I have nothing to add.",960,1280,"mid"]
+  ["scarf","Old photo. Same two.",718,957,""],
+  ["cake","The hammer was right there, but okay.",718,1155,""],
+  ["red","Red suits you a little too much.",960,1280,""],
+  ["gurdwara","The calmest place, with you.",1280,960,"wide"],
+  ["mall","Just a mall. Still one of my favourites.",1280,960,"wide"],
+  ["flight","Do not disturb. Birthday girl on board.",1400,1050,"wide solo"]
 ];
 /* words behind the balloons: word, photo, then where the face is (left %, top %, zoom) */
 const BALLOONS = [
-  ["You","forest",37,55,4.2],
-  ["are","saree",41,36,4.6],
-  ["my","waterfall",42,34,4.6],
-  ["favourite","tea-garden-pose",60,54,4.6]
+  ["You","cake",29,20,2.9],
+  ["are","gurdwara",51.500,43,5],
+  ["my","mall",46,34,4.2],
+  ["favourite","red",65,32,1.9]
 ];
 const LOVE_LETTER = [
   "My Diksha,",
   "This is the part I would go red saying out loud.",
-  "My favourite place is not the tea garden, the river or the swing. It is the spot right next to you.",
+  "My favourite place is not the tea garden or the window seat. It is the spot right next to you.",
   "Whatever this year brings, tell me first. The good news, the bad news, and what you ate for lunch.",
   "I love you. Happy birthday."
 ];
 /* the last page: every photo, one at a time (photo, words, crop) */
 const ONE_BY_ONE = [
   ["tea-garden-pose","The prettiest thing in the whole tea garden.","60% 100%"],
-  ["waterfall","That smile on my face? You did that.","50%"],
-  ["forest","Such tall trees. I was only looking at you.","50%"],
-  ["swing","I could sit here with you all day.","50%"],
-  ["courtyard","Under a tree full of ribbons.","50%"],
-  ["selfie","Us, up close.","33% 50%"],
-  ["saree","My heart stopped a little here.","50%"],
-  ["river","I've got your back. Always.","50%"],
-  ["tea-garden","Never letting go of this hand.","50%"]
+  ["scarf","Look at these two.","50%"],
+  ["gurdwara","I already had everything to be thankful for.","50%","land"],
+  ["cake","Chocolate on your fingers, smile on my face.","50% 15%"],
+  ["mall","Even an empty mall is fun with you.","50%","land"],
+  ["flight","Fast asleep above the clouds.","50%","land"],
+  ["red","Us, up close.","50%"],
+  ["heart","And this is all for you.","100% 50%"]
 ];
 /* -------------------------------------- */
 const $=s=>document.querySelector(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -451,11 +450,11 @@ $("#fold").onclick=()=>{$("#fold").hidden=$("#p7").hidden=true;$("#paper").inner
 $("#b6").onclick=()=>{show(0);go("s7","#s7t")};
 /* photos one by one */
 const deck=$("#deck");let at=0,auto;
-deck.innerHTML=ONE_BY_ONE.map(([n,,p])=>`<div class="card"><img src="${n}.jpg" alt="" style="object-position:${p}"></div>`).join("");
+deck.innerHTML=ONE_BY_ONE.map(([n,,p,k=""])=>`<div class="card ${k}"><img src="${n}.jpg" alt="" style="object-position:${p}"></div>`).join("");
 $("#dots").innerHTML=ONE_BY_ONE.map(()=>"<i></i>").join("");
 const cards=[...deck.children];
 function show(i){at=i;clearTimeout(auto);const end=i>=cards.length;$("#s7").classList.toggle("done",end);$("#fin").hidden=!end;$("#nav").hidden=$("#cap").hidden=end;
- cards.forEach((c,k)=>{const d=k-i;c.style.zIndex=100-k;c.style.opacity=d<0||d>2?0:1;c.style.transform=d<0?"translateX(-120vw) rotate(-18deg)":`translateY(${d*9}px) scale(${1-d*.035}) rotate(${d?(k%2?3:-3):0}deg)`});
+ cards.forEach((c,k)=>{const d=k-i;c.style.zIndex=100-k;c.style.opacity=d<0||d>2||(d&&(ONE_BY_ONE[i]||[])[3])?0:1;c.style.transform=d<0?"translateX(-120vw) rotate(-18deg)":`translateY(${d*9}px) scale(${1-d*.035}) rotate(${d?(k%2?3:-3):0}deg)`});
  if(end){burst(130);$("#h8").focus({preventScroll:true});return}
  $("#cap").textContent=ONE_BY_ONE[i][1];$("#prev").hidden=!i;$("#next").textContent=i==cards.length-1?"One last thing":"Next photo";
  [...$("#dots").children].forEach((d,k)=>d.classList.toggle("now",k==i));
