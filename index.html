@@ -139,6 +139,53 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
   #letter img{height:100svh}
   #letter .t{align-self:center;padding:3rem 4rem}
 }
+
+/* ===== extra pages after the letter ===== */
+#more{display:block}
+.x .in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:max(3.6rem,env(safe-area-inset-top)) 1.3rem 1.4rem}
+.x p{max-width:30ch;margin:.4rem auto 0;text-wrap:balance}
+.x .act{min-height:58px;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.plain{padding:1.05rem 1.2rem .9rem;text-decoration:underline;text-underline-offset:5px}
+/* balloons */
+#s4{background:linear-gradient(#a9d3de,#e4f0ee 75%)}
+#pops{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 1.6rem;width:min(84vw,46dvh)}
+.pop{position:relative;aspect-ratio:1/1.24;padding:0}
+.pop .face{position:absolute;inset:6% 9% 22%;overflow:hidden;border-radius:50%;border:5px solid #fff;opacity:0;transform:scale(.5);transition:opacity .25s,transform .5s cubic-bezier(.3,1.8,.5,1)}
+.pop .face img{position:absolute;max-width:none}
+.pop b{position:absolute;left:0;right:0;bottom:0;font:400 1.65rem/1 Yeseva,serif;opacity:0;transition:opacity .3s .2s}
+.pop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:bob 3.2s ease-in-out infinite alternate}
+.pop:nth-child(2) svg{animation-delay:-1.2s}.pop:nth-child(3) svg{animation-delay:-2.1s}.pop:nth-child(4) svg{animation-delay:-.6s}
+@keyframes bob{from{transform:translateY(5px) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
+.pop.gone svg{animation:none;opacity:0;transform:scale(1.35);transition:opacity .1s,transform .12s}
+.pop.gone .face{opacity:1;transform:none}.pop.gone b{opacity:1}
+@media(min-width:820px){#pops{grid-template-columns:repeat(4,1fr);width:min(86vw,940px)}.pop b{font-size:2.1rem}}
+/* flowers */
+#s5{background:radial-gradient(90% 60% at 50% 45%,#fff3cf,#f6cf86)}
+#bouquet{width:min(92vw,54dvh,520px);padding:0}
+#bouquet svg{display:block;width:100%;overflow:visible}
+.fl{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-70deg);transition:transform .8s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.on .fl{transform:none}
+/* letter */
+#s6{background:#1f6a70;color:#fff}
+#s6 .in{justify-content:safe center;overflow:auto}
+#fold{width:min(78vw,330px);padding:0;filter:drop-shadow(0 14px 14px #0a2c3059)}
+#fold svg{display:block;width:100%}
+#paper{background:repeating-linear-gradient(#fffdf6 0 2.05rem,#cfe0df 2.05rem calc(2.05rem + 1px));background-position:0 1.35rem;color:#33232a;text-align:left;width:min(90vw,460px);padding:1.4rem 1.4rem 1.5rem;box-shadow:0 14px 26px #0a2c3059;line-height:calc(2.05rem + 1px);font-size:1.16rem;transform-origin:50% 0;animation:unfold .7s cubic-bezier(.3,1.2,.5,1)}
+#paper p{max-width:none;text-wrap:pretty;animation:in .9s both;animation-delay:calc(.5s + var(--i)*.9s)}
+@keyframes unfold{from{transform:scaleY(.1)}}
+/* one by one */
+#s7{background:var(--maroon);color:#fff}
+#s7 .in{gap:.9rem}
+#deck{position:relative;width:min(80vw,46dvh);aspect-ratio:3/4;touch-action:pan-y;cursor:grab;margin:.4rem 0 .6rem}
+.card{position:absolute;inset:0;background:#fff;padding:3.2%;box-shadow:0 8px 24px #2a040f66;transition:transform .5s cubic-bezier(.3,1.2,.5,1),opacity .35s;will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+#cap{min-height:3.1em;font-size:1.3rem;line-height:1.4;display:grid;place-items:center}
+#dots{display:flex;gap:7px}#dots i{width:9px;height:9px;border-radius:50%;background:#ffffff4d}#dots i.now{background:var(--lamp)}
+#s7 h2{color:#fff}#s7.done #deck,#s7.done #dots,#s7.done #s7t{display:none}
+#fin img{width:min(82vw,40dvh);aspect-ratio:1;object-fit:cover;object-position:50% 88%;border-radius:50%;border:6px solid #fff;display:block;margin:0 auto 1.3rem}
+#fin .act{margin-top:1.5rem}
+#paper p{margin:0}#pops+.act{margin-top:.6rem}
+@media(max-height:740px){.x .in{gap:.6rem;padding-top:1rem;padding-bottom:.8rem}.x h2{font-size:clamp(1.9rem,8vw,2.7rem);max-width:86%;margin:0 auto}#s7 .in{gap:.35rem}#deck{width:min(74vw,39dvh)}#cap{font-size:1.15rem;min-height:2.8em}#bouquet{width:min(84vw,46dvh)}.x .btn,.plain{padding:.85rem 1.4rem .7rem}.x .act{min-height:48px}#paper{font-size:1.05rem;padding-top:1rem;line-height:1.75rem;background:#fffdf6}#fin img{width:34dvh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -216,6 +263,32 @@ dialog button{display:block;margin:12px auto 0;color:#fff;padding:12px 22px}
     <div class="t" id="lt"></div>
   </section>
 </main>
+
+<section class="scene x" id="s4"><div class="in">
+  <div aria-live="polite"><h2 tabindex="-1" id="h5">Pop all the balloons</h2><p id="p5">There is something hiding behind each one.</p></div>
+  <div id="pops"></div>
+  <div class="act"><button class="btn" id="b4" hidden>I brought you something</button></div>
+</div></section>
+<section class="scene x" id="s5"><div class="in">
+  <div><h2 tabindex="-1" id="h6">Flowers for you</h2><p>These ones never dry up. Tap them.</p></div>
+  <button id="bouquet" aria-label="A bouquet of roses, champa and marigolds. Tap for petals"></button>
+  <div class="act"><button class="btn" id="b5">There's a letter too</button></div>
+</div></section>
+<section class="scene x" id="s6"><div class="in">
+  <h2 tabindex="-1" id="h7">For your eyes only</h2>
+  <button id="fold" aria-label="Break the seal and read the letter"><svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 0H300V200H0z" fill="#fff8e6"/><path d="M0 200 150 92 300 200z" fill="#f3e6c6"/><path d="M0 0 150 122 300 0z" fill="#fffdf6" stroke="#dccba0" stroke-width="2"/><circle cx="150" cy="112" r="31" fill="#b3152f"/><circle cx="150" cy="112" r="24" fill="#d8203a"/><text x="151" y="124" text-anchor="middle" font-family="Yeseva" font-size="32" fill="#ffd9df">D</text></svg></button>
+  <p id="p7">Tap the seal to open it.</p>
+  <div id="paper" hidden></div>
+  <div class="act"><button class="btn" id="b6" hidden>Now, just us</button></div>
+</div></section>
+<section class="scene x" id="s7"><div class="in">
+  <h2 tabindex="-1" id="s7t">You and me, one by one</h2>
+  <div id="deck" aria-hidden="true"></div>
+  <p id="cap" aria-live="polite"></p>
+  <div id="dots" aria-hidden="true"></div>
+  <div class="act" id="nav"><button class="plain" id="prev">Back</button><button class="btn" id="next">Next photo</button></div>
+  <div id="fin" hidden><img src="tea-garden.jpg" alt="The two of us holding hands in the tea garden"><h2 tabindex="-1" id="h8">Happy birthday, my Diksha</h2><p style="margin:.6rem auto 0">I love you. Today and all the days after it.</p><div class="act"><button class="btn" id="redo">See the photos again</button><button class="plain" id="top">Start from the envelope</button></div></div>
+</div></section>
 <dialog id="big"><img alt=""><button>Close</button></dialog>
 <canvas id="bits" aria-hidden="true"></canvas>
 
@@ -235,6 +308,32 @@ const PHOTOS = [
   ["tea-garden","Cold hands, easy fix.",960,1280,"mid"],
   ["swing","Best seat in the garden.",960,1280,"mid"],
   ["saree","You in this saree. I have nothing to add.",960,1280,"mid"]
+];
+/* words behind the balloons: word, photo, then where the face is (left %, top %, zoom) */
+const BALLOONS = [
+  ["You","forest",37,55,4.2],
+  ["are","saree",41,36,4.6],
+  ["my","waterfall",42,34,4.6],
+  ["favourite","tea-garden-pose",60,54,4.6]
+];
+const LOVE_LETTER = [
+  "My Diksha,",
+  "This is the part I would go red saying out loud.",
+  "My favourite place is not the tea garden, the river or the swing. It is the spot right next to you.",
+  "Whatever this year brings, tell me first. The good news, the bad news, and what you ate for lunch.",
+  "I love you. Happy birthday."
+];
+/* the last page: every photo, one at a time (photo, words, crop) */
+const ONE_BY_ONE = [
+  ["tea-garden-pose","The prettiest thing in the whole tea garden.","60% 100%"],
+  ["waterfall","That smile on my face? You did that.","50%"],
+  ["forest","Such tall trees. I was only looking at you.","50%"],
+  ["swing","I could sit here with you all day.","50%"],
+  ["courtyard","Under a tree full of ribbons.","50%"],
+  ["selfie","Us, up close.","33% 50%"],
+  ["saree","My heart stopped a little here.","50%"],
+  ["river","I've got your back. Always.","50%"],
+  ["tea-garden","Never letting go of this hand.","50%"]
 ];
 /* -------------------------------------- */
 const $=s=>document.querySelector(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -272,7 +371,7 @@ const hang=(k,x,l,w,d=0)=>`<div class="hang ${k}" style="left:${x}%;--l:${l};--w
 
 /* photos and letter */
 $("#line").innerHTML=PHOTOS.map(([n,c,w,h,k])=>`<figure class="pic ${k}"><button aria-label="See this photo bigger"><img src="${n}.jpg" width="${w}" height="${h}" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join("");
-$("#lt").innerHTML=`<h2>Dear Diksha,</h2>${LETTER.map(p=>`<p>${p}</p>`).join("")}<button class="btn" id="again">Watch it again</button>`;
+$("#lt").innerHTML=`<h2>Dear Diksha,</h2>${LETTER.map(p=>`<p>${p}</p>`).join("")}<button class="btn" id="more">Wait, there is more</button><button class="btn" id="again">Watch it again</button>`;
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("sway");seen.unobserve(e.target)}}),{threshold:.35});
 document.querySelectorAll(".pic").forEach(p=>{seen.observe(p);p.querySelector("button").onclick=()=>{const i=p.querySelector("img"),b=$("#big img");b.src=i.src;b.alt=i.alt;$("#big").showModal()}});
 $("#big").onclick=()=>$("#big").close();
@@ -320,6 +419,54 @@ async function cut(){if(!cake.classList.contains("ready")||cake.classList.contai
 $("#b3").onclick=cut;
 $("#again").onclick=()=>{scrollTo(0,0);location.reload()};
 history.scrollRestoration="manual";
+
+/* ===== extra pages ===== */
+$("#more").onclick=()=>{document.body.classList.add("locked");go("s4","#h5")};
+/* balloons */
+const BC=["#d8203a","#f0a020","#5d8a2c","#95264a"];
+$("#pops").innerHTML=BALLOONS.map(([w,p,x,y,z],i)=>`<button class="pop" aria-label="Pop balloon ${i+1}"><span class="face"><img src="${p}.jpg" alt="" style="width:${z*100}%;left:${50-x*z}%" data-y="${y}"></span><b>${w}</b><svg viewBox="0 0 100 124" aria-hidden="true"><path d="M50 92q-9 9 0 17t-2 15" stroke="#5f1229" stroke-width="1.500" fill="none"/><path d="M50 3C78 3 90 24 88 45 86 68 64 84 50 87 36 84 14 68 12 45 10 24 22 3 50 3z" fill="${BC[i]}"/><path d="M50 86l-7 8h14z" fill="${BC[i]}"/><path d="M26 40q0-20 15-26" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/></svg></button>`).join("");
+document.querySelectorAll(".pop img").forEach(i=>{const f=()=>{i.style.top="50%";i.style.transform=`translateY(-${i.dataset.y}%)`};f()});
+function bang(){if(!ac)return;const n=ac.sampleRate*.12|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**5;const s=ac.createBufferSource();s.buffer=b;s.connect(gain);s.start()}
+function shreds(el,c){if(calm)return;const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const e=document.createElement("i");e.style.cssText=`position:fixed;z-index:16;pointer-events:none;left:${r.left+r.width/2}px;top:${r.top+r.height*.38}px;width:14px;height:8px;border-radius:50% 0;background:${c}`;document.body.append(e);const a=i/14*6.28,k=70+Math.random()*70;e.animate([{transform:"none"},{transform:`translate(${Math.cos(a)*k}px,${Math.sin(a)*k}px) rotate(200deg)`,opacity:1,offset:.5},{transform:`translate(${Math.cos(a)*k*1.2}px,${Math.sin(a)*k+130}px) rotate(420deg)`,opacity:0}],{duration:900,easing:"ease-out"}).onfinish=()=>e.remove()}}
+document.querySelectorAll(".pop").forEach((b,i)=>b.onclick=()=>{if(b.classList.contains("gone"))return;b.classList.add("gone");b.setAttribute("aria-label",BALLOONS[i][0]);bang();shreds(b,BC[i]);if(!document.querySelector(".pop:not(.gone)"))setTimeout(()=>{$("#h5").textContent=BALLOONS.map(x=>x[0]).join(" ");$("#p5").textContent="In every photo, on every day.";$("#b4").hidden=false},900)});
+$("#b4").onclick=()=>go("s5","#h6");
+/* bouquet */
+(()=>{const rot=(n,f,o=0)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${o+i*360/n})">${f}</g>`).join("");
+ const rose=(a,b,c,d)=>rot(5,`<path d="M0 0C-24-6-27-32-11-38Q0-42 11-38C27-32 24-6 0 0z" fill="${a}" stroke="${d}" stroke-width="1"/>`)+rot(5,`<path d="M0 0C-17-5-19-23-8-28Q0-31 8-28C19-23 17-5 0 0z" fill="${b}" stroke="${d}" stroke-width="1"/>`,36)+`<circle r="14" fill="${c}"/><path d="M-13-2A13 13 0 0 1 12-5M12 1A12 12 0 0 1-9 9M-8 2A8 8 0 0 1 6-6M7-1A7 7 0 0 1-4 6M-3 0a3 3 0 0 1 5-1" fill="none" stroke="${d}" stroke-width="2.200" stroke-linecap="round"/>`;
+ const R=rose("#c41a34","#d8203a","#b3152f","#8a0f25"),P=rose("#f2a3b3","#f7bcc8","#ee8ea2","#cf6a80");
+ const F=rot(5,`<path d="M0 0C-20-12-18-36-3-40 14-38 17-16 0 0z" fill="url(#fr)" stroke="#e3d6b8" stroke-width="1"/>`);
+ const M=[["#e07a10",12,26],["#f0931c",11,20],["#f8ab34",9,14],["#ffc65c",7,8]].map(([c,n,l],k)=>rot(n,`<ellipse cy="${-l*.72}" rx="${l*.3}" ry="${l*.42}" fill="${c}"/>`,k*13)).join("")+`<circle r="6" fill="#e07a10"/>`;
+ const at=(f,x,y,s,i)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="fl" style="--d:${(.3+i*.09).toFixed(2)}s">${f}</g></g>`;
+ let leaf="";[[70,150,-62],[60,205,-85],[110,95,-38],[165,62,-14],[235,60,12],[292,92,36],[334,150,62],[342,208,85]].forEach(([x,y,a])=>leaf+=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 34C-22 10-15-22 0-42 15-22 22 10 0 34z" fill="#4c7a26"/><path d="M0 30V-32" stroke="#86ad3c" stroke-width="2"/></g>`);
+ const L=[[M,105,130,.95],[F,155,92,.95],[R,205,86,1],[P,255,100,.92],[M,302,134,.95],[F,82,186,.9],[P,130,172,1],[F,240,146,.9],[R,180,140,1.050],[R,286,184,1],[F,326,192,.85],[M,222,196,1.050],[R,112,226,1],[P,170,208,1],[F,262,236,.95],[P,310,232,.9],[M,152,254,.95],[R,212,254,1]];
+ $("#bouquet").innerHTML=`<svg viewBox="20 10 360 430" aria-hidden="true"><defs><radialGradient id="fr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="40"><stop offset=".12" stop-color="#ffb71f"/><stop offset=".6" stop-color="#fff6da"/><stop offset="1" stop-color="#fff"/></radialGradient></defs>
+ <path d="M46 214 120 122 200 160 282 118 356 214 216 392H184z" fill="#7d1a38"/>${leaf}${L.map((a,i)=>at(...a,i)).join("")}
+ <path d="M34 206Q110 296 200 286 290 296 366 206L222 396H178z" fill="#95264a"/><path d="M34 206Q100 290 196 372L178 396z" fill="#b13a60"/><path d="M366 206Q300 290 204 372L222 396z" fill="#7d1a38"/>
+ <path d="M182 394 160 436H240L218 394z" fill="#95264a"/>
+ <g fill="#ffc65c"><path d="M200 386c-20-26-56-26-54-6 2 18 34 18 54 6zM200 386c20-26 56-26 54-6-2 18-34 18-54 6z"/><path d="M196 386l-26 44 14-2 5 11 15-50zM204 386l26 44-14-2-5 11-15-50z" fill="#e9a52e"/><circle cx="200" cy="386" r="10" fill="#ffe09a"/></g></svg>`})();
+$("#bouquet").onclick=()=>burst(45);
+$("#b5").onclick=()=>go("s6","#h7");
+/* letter */
+$("#fold").onclick=()=>{$("#fold").hidden=$("#p7").hidden=true;$("#paper").innerHTML=LOVE_LETTER.map((t,i)=>`<p style="--i:${i}">${t}</p>`).join("");$("#paper").hidden=false;setTimeout(()=>$("#b6").hidden=false,calm?0:600+LOVE_LETTER.length*900)};
+$("#b6").onclick=()=>{show(0);go("s7","#s7t")};
+/* photos one by one */
+const deck=$("#deck");let at=0,auto;
+deck.innerHTML=ONE_BY_ONE.map(([n,,p])=>`<div class="card"><img src="${n}.jpg" alt="" style="object-position:${p}"></div>`).join("");
+$("#dots").innerHTML=ONE_BY_ONE.map(()=>"<i></i>").join("");
+const cards=[...deck.children];
+function show(i){at=i;clearTimeout(auto);const end=i>=cards.length;$("#s7").classList.toggle("done",end);$("#fin").hidden=!end;$("#nav").hidden=$("#cap").hidden=end;
+ cards.forEach((c,k)=>{const d=k-i;c.style.zIndex=100-k;c.style.opacity=d<0||d>2?0:1;c.style.transform=d<0?"translateX(-120vw) rotate(-18deg)":`translateY(${d*9}px) scale(${1-d*.035}) rotate(${d?(k%2?3:-3):0}deg)`});
+ if(end){burst(130);$("#h8").focus({preventScroll:true});return}
+ $("#cap").textContent=ONE_BY_ONE[i][1];$("#prev").hidden=!i;$("#next").textContent=i==cards.length-1?"One last thing":"Next photo";
+ [...$("#dots").children].forEach((d,k)=>d.classList.toggle("now",k==i));
+ if(!calm&&i<cards.length-1)auto=setTimeout(()=>show(i+1),5500)}
+$("#next").onclick=()=>show(at+1);$("#prev").onclick=()=>show(Math.max(0,at-1));
+let sx=null;
+deck.onpointerdown=e=>{sx=e.clientX;clearTimeout(auto);deck.setPointerCapture(e.pointerId);cards[at].style.transition="none"};
+deck.onpointermove=e=>{if(sx!==null){const d=e.clientX-sx;cards[at].style.transform=`translateX(${d}px) rotate(${d/22}deg)`}};
+deck.onpointerup=deck.onpointercancel=e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;cards[at].style.transition="";show(e.type=="pointerup"&&(d<-45||Math.abs(d)<6)?at+1:d>45?Math.max(0,at-1):at)};
+$("#redo").onclick=()=>{show(0);$("#s7t").focus({preventScroll:true})};
+$("#top").onclick=()=>{scrollTo(0,0);location.reload()};
 </script>
 </body>
 </html>
